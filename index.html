@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#16181d" />
+    <meta name="description" content="A minimal typing game: random words, phrases, block text, or your own files." />
+    <title>type-type</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <h1>type-type</h1>
+      <nav>
+        <div class="group" aria-label="Format">
+          <button type="button" data-format="words">words</button>
+          <button type="button" data-format="phrases">phrases</button>
+          <button type="button" data-format="text">text</button>
+          <button type="button" data-format="files">my files</button>
+        </div>
+        <div class="group" aria-label="Mode">
+          <button type="button" data-mode="timed">timed 30s</button>
+          <button type="button" data-mode="completion">50 words</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="files" hidden>
+        <div class="actions">
+          <button type="button" id="add-files">add text files</button>
+          <button type="button" id="add-folder">add folder</button>
+          <span id="files-status"></span>
+        </div>
+        <ul id="files-list"></ul>
+        <input type="file" id="file-picker" multiple hidden />
+        <input type="file" id="folder-picker" webkitdirectory hidden />
+      </section>
+
+      <section id="test" class="blurred" hidden>
+        <div id="status">
+          <span id="progress"></span>
+          <span id="label"></span>
+        </div>
+        <div id="viewport">
+          <div id="words"><div id="caret"></div></div>
+          <textarea
+            id="input"
+            aria-label="Type the text shown"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          ></textarea>
+        </div>
+        <p class="hint"><kbd>tab</kbd> or <kbd>esc</kbd> to restart</p>
+      </section>
+
+      <section id="results" hidden>
+        <dl>
+          <div class="primary">
+            <dt>wpm</dt>
+            <dd id="result-wpm"></dd>
+          </div>
+          <div class="primary">
+            <dt>accuracy</dt>
+            <dd id="result-accuracy"></dd>
+          </div>
+          <div>
+            <dt>raw</dt>
+            <dd id="result-raw"></dd>
+          </div>
+          <div>
+            <dt>time</dt>
+            <dd id="result-time"></dd>
+          </div>
+          <div>
+            <dt>best</dt>
+            <dd id="result-best"></dd>
+          </div>
+        </dl>
+        <button type="button" id="next">next test</button>
+        <p class="hint"><kbd>enter</kbd> or <kbd>tab</kbd> for the next test</p>
+      </section>
+    </main>
+  </body>
+</html>

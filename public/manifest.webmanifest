@@ -1,0 +1,11 @@
+{
+  "name": "type-type",
+  "short_name": "type-type",
+  "description": "A minimal typing game: random words, phrases, block text, or your own files.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#16181d",
+  "theme_color": "#16181d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
